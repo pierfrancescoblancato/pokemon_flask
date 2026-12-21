@@ -89,4 +89,4 @@ Then open **http://127.0.0.1:5000** in your browser.
 
 I'm a developer focused on Python and web development, open to internships and junior roles. Feel free to reach out.
 
-📧 pblancato@stevejobs.academy
+📧 pierfrancescoblancato@gmail.com
