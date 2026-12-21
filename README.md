@@ -1,92 +1,153 @@
-# Pokémon Creature Loader: Flask Web App
+# Pokémon Creature Loader (Flask)
 
-A small full-stack web application that pulls live data from the public [PokéAPI](https://pokeapi.co/), normalizes it, and stores it in a local SQLite database. Users can browse, add, edit and delete Pokémon through a clean server-rendered interface.
+🇬🇧 [English](#-english) · 🇮🇹 [Italiano](#-italiano)
 
-Built as a final project for my Programming 2 course, it shows how I structure a Python web app around clear separation of concerns.
+---
 
-## Features
+## 🇬🇧 English
 
-- **Browse** all saved Pokémon (ID, name, height, weight, types, base stats)
-- **Add** a Pokémon by typing only its name or ID; the app fetches and saves the rest automatically
-- **Edit** the stored data of an existing Pokémon
-- **Delete** entries, with a confirmation prompt
-- **Error handling** for unknown Pokémon, network failures and timeouts, with feedback shown to the user
-- **Custom 404 page**
+### Description
 
-## Tech Stack
+A web application that gets data from [PokéAPI](https://pokeapi.co/) and stores it in a local SQLite database. It is the web version of [pokemon_json](https://github.com/pierfrancescoblancato/pokemon_json), built as a final project for a Programming 2 course.
 
-| Layer | Technology |
-|---|---|
-| Language | Python 3 |
-| Web framework | Flask |
-| Database | SQLite |
-| ORM | Flask-SQLAlchemy / SQLAlchemy |
-| Migrations | Flask-Migrate (Alembic) |
-| HTTP client | `requests` |
-| Templating | Jinja2 (HTML) |
+### Features
 
-## Architecture (MVT)
+- List of saved Pokémon (ID, name, height, weight, types, base stats)
+- Add a Pokémon by name or ID
+- Edit saved data
+- Delete with confirmation
+- Custom 404 page
 
-The project follows the **Model–View–Template** pattern, with each concern kept separate:
+### Tech stack
 
-- **Model**: the `Creature` SQLAlchemy model (`id`, `name`, `height`, `weight`, `types`, `stats`). Types and stats are stored as serialized JSON.
-- **View**: Flask routes (`/`, `/add`, `/edit/<id>`, `/delete/<id>`) that handle the request flow.
-- **Template**: Jinja2 pages (`index.html`, `add.html`, `edit.html`, `404.html`).
-- **HTTP Reader**: a dedicated `PokemonReader` class that calls the PokéAPI and returns a clean dictionary. It never writes to the database, so API logic and persistence stay decoupled.
+Python 3 · Flask · Flask-SQLAlchemy · Flask-Migrate · SQLite · `requests` · Jinja2
 
-## What This Project Demonstrates
+### Project structure
 
-- Consuming a **third-party REST API** with timeouts and layered exception handling (`ConnectionError`, `Timeout`, `HTTPError`, `KeyError`)
-- Turning raw JSON into a **normalized data structure** before it reaches the database
-- **CRUD operations** with the SQLAlchemy ORM
-- **Database versioning** with Alembic migrations
-- Safe use of **HTTP methods**: destructive actions go through `POST`, not `GET`
-- Clean, readable code with separation between HTTP, database and rendering logic
+```text
+requirements.txt
+restful/
+├── dbPokemon.py      # App, model, API reader and routes
+├── templates/        # index, add, edit, 404
+└── migrations/       # Alembic scripts
+```
 
-## Getting Started
+### Requirements
+
+Python 3 and an Internet connection.
+
+### Installation and usage
 
 ```bash
-# 1. Clone the repository
-git clone https://github.com/<your-username>/<your-repo>.git
-cd <your-repo>
-
-# 2. Create a virtual environment and install dependencies
-python -m venv venv
-source venv/bin/activate        # Windows: venv\Scripts\activate
+git clone https://github.com/pierfrancescoblancato/pokemon_flask.git
+cd pokemon_flask
+python -m venv .venv
+source .venv/bin/activate        # Windows: .venv\Scripts\activate
 pip install -r requirements.txt
-
-# 3. Initialize the database
-flask --app dbPokemon db upgrade
-
-# 4. Run the app
+cd restful
+python -c "from dbPokemon import app, db; app.app_context().push(); db.create_all()"
 python dbPokemon.py
 ```
 
-Then open **http://127.0.0.1:5000** in your browser.
+The last three commands move into `restful`, create the database (needed only the first time) and start the app. Then open http://127.0.0.1:5000.
 
-## Project Structure
+### How it works
 
+The project follows the MVT pattern.
+
+| Part | Role |
+|---|---|
+| `Creature` | Database model; types and stats are stored as text |
+| `PokemonReader` | Calls PokéAPI and returns a dictionary |
+| `/`, `/add`, `/edit/<id>`, `/delete/<id>` | Routes (delete accepts only `POST`) |
+| Templates | HTML pages |
+
+### Notes and known issues
+
+- **Editing clears types and stats**: the edit form shows these two fields empty, so saving without filling them in erases them.
+- **Duplicates**: adding a Pokémon that is already saved causes a server error.
+- **Migrations**: the included migration creates a `product` table, not `creature`, so use the command above instead of `flask db upgrade`.
+
+### License
+
+Educational project.
+
+---
+
+## 🇮🇹 Italiano
+
+### Descrizione
+
+Applicazione web che recupera dati da [PokéAPI](https://pokeapi.co/) e li salva in un database SQLite locale. È la versione web di [pokemon_json](https://github.com/pierfrancescoblancato/pokemon_json), realizzata come progetto finale del corso di Programmazione 2.
+
+### Funzionalità
+
+- Elenco dei Pokémon salvati (ID, nome, altezza, peso, tipi, statistiche)
+- Aggiunta per nome o ID
+- Modifica dei dati salvati
+- Eliminazione con conferma
+- Pagina 404 personalizzata
+
+### Tecnologie
+
+Python 3 · Flask · Flask-SQLAlchemy · Flask-Migrate · SQLite · `requests` · Jinja2
+
+### Struttura del progetto
+
+```text
+requirements.txt
+restful/
+├── dbPokemon.py      # App, modello, lettura API e rotte
+├── templates/        # index, add, edit, 404
+└── migrations/       # Script Alembic
 ```
-├── dbPokemon.py          # Flask app, model, reader and routes
-├── requirements.txt
-├── templates/
-│   ├── index.html        # Pokémon list
-│   ├── add.html          # Add form
-│   ├── edit.html         # Edit form
-│   └── 404.html          # Error page
-└── migrations/           # Alembic migration scripts
+
+### Requisiti
+
+Python 3 e una connessione a Internet.
+
+### Installazione e avvio
+
+```bash
+git clone https://github.com/pierfrancescoblancato/pokemon_flask.git
+cd pokemon_flask
+python -m venv .venv
+source .venv/bin/activate        # Windows: .venv\Scripts\activate
+pip install -r requirements.txt
+cd restful
+python -c "from dbPokemon import app, db; app.app_context().push(); db.create_all()"
+python dbPokemon.py
 ```
 
-## Possible Improvements
+Gli ultimi tre comandi entrano in `restful`, creano il database (serve solo la prima volta) e avviano l'app. Poi apri http://127.0.0.1:5000.
 
-- Add CSS styling and a responsive layout
-- Display types and stats in a readable format instead of raw JSON
-- Add server-side validation and handling of duplicate entries
-- Add search, pagination and sorting
-- Add automated tests (pytest) and Docker support
+### Come funziona
 
-## About Me
+Il progetto segue lo schema MVT.
 
-I'm a developer focused on Python and web development, open to internships and junior roles. Feel free to reach out.
+| Parte | Ruolo |
+|---|---|
+| `Creature` | Modello del database; tipi e statistiche sono salvati come testo |
+| `PokemonReader` | Chiama PokéAPI e restituisce un dizionario |
+| `/`, `/add`, `/edit/<id>`, `/delete/<id>` | Rotte (l'eliminazione accetta solo `POST`) |
+| Template | Pagine HTML |
 
-📧 pierfrancescoblancato@gmail.com
+### Note e problemi noti
+
+- **La modifica cancella tipi e statistiche**: il form mostra questi due campi vuoti, quindi salvando senza compilarli vengono persi.
+- **Duplicati**: aggiungere un Pokémon già salvato causa un errore del server.
+- **Migrazioni**: quella inclusa crea la tabella `product` e non `creature`, quindi usa il comando qui sopra al posto di `flask db upgrade`.
+
+### Licenza
+
+Progetto didattico.
+
+---
+
+## Contacts · Contatti
+
+**Pierfrancesco Blancato**
+
+- 📧 Email: [pierfrancescoblancato@gmail.com](mailto:pierfrancescoblancato@gmail.com)
+- 💼 LinkedIn: [pierfrancesco-blancato](https://www.linkedin.com/in/pierfrancesco-blancato/)
+- 🐙 GitHub: [pierfrancescoblancato](https://github.com/pierfrancescoblancato)
