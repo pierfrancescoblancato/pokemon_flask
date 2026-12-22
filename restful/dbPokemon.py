@@ -74,7 +74,9 @@ def add_pokemon():
         reader = PokemonReader()
         data = reader.fetch_as_dict(name)
         
-        if data:
+        if data and db.session.get(Creature, data['id']):
+            error_message = f"Pokémon '{data['name']}' is already saved."
+        elif data:
                 new_creature = Creature(
                     id=data['id'],
                     name=data['name'],
