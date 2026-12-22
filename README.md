@@ -64,8 +64,6 @@ The project follows the MVT pattern.
 
 ### Notes and known issues
 
-- **Editing clears types and stats**: the edit form shows these two fields empty, so saving without filling them in erases them.
-- **Duplicates**: adding a Pokémon that is already saved causes a server error.
 - **Migrations**: the included migration creates a `product` table, not `creature`, so use the command above instead of `flask db upgrade`.
 
 ### License
@@ -134,8 +132,6 @@ Il progetto segue lo schema MVT.
 
 ### Note e problemi noti
 
-- **La modifica cancella tipi e statistiche**: il form mostra questi due campi vuoti, quindi salvando senza compilarli vengono persi.
-- **Duplicati**: aggiungere un Pokémon già salvato causa un errore del server.
 - **Migrazioni**: quella inclusa crea la tabella `product` e non `creature`, quindi usa il comando qui sopra al posto di `flask db upgrade`.
 
 ### Licenza
